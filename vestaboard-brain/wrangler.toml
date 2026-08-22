@@ -1,0 +1,18 @@
+name = "vestaboard-brain"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+[durable_objects]
+bindings = [
+  { name = "BRAIN", class_name = "BrainState" }
+]
+
+[[migrations]]
+tag = "v1"
+new_classes = ["BrainState"]
+
+# Optional. Add once you're ready for the Brain to write to the physical
+# board — until this secret is set, /preview and /status work normally but
+# no accepted event ever reaches the real Vestaboard.
+#
+#   wrangler secret put VESTABOARD_TOKEN
